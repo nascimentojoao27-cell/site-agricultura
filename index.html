@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RaizVital • Agricultura de Excelência</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Inter:wght@300;400;500;600&amp;display=swap');
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .font-display {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        .agri-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .agri-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.15);
+        }
+
+        .section-title {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 70px;
+            height: 3px;
+            background: linear-gradient(to right, #166534, #4ade80);
+            border-radius: 999px;
+        }
+
+        .product-card {
+            transition: all 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .nav-active {
+            color: #166534;
+            font-weight: 600;
+        }
+
+        .modal {
+            animation: modalEnter 0.3s ease forwards;
+        }
+
+        .premium-shadow {
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 
+                       0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+    </style>
+</head>
+<body class="bg-[#f8f5f0] text-[#3f2a1e]">
+    
+    <!-- NAVBAR -->
+    <nav class="bg-white border-b border-[#d4c3a8] sticky top-0 z-50">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-x-3">
+                    <div class="w-11 h-11 bg-[#166534] rounded-2xl flex items-center justify-center">
+                        <i class="fa-solid fa-seedling text-white text-3xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-display text-4xl font-bold tracking-tighter text-[#166534]">RaizVital</span>
+                    </div>
+                </div>
+
+                <!-- Menu -->
+                <div class="hidden md:flex items-center gap-x-9 text-sm font-medium">
+                    <a href="#catalogo" class="hover:text-[#166534] transition-colors">Catálogo</a>
+                    <a href="#por-que" class="hover:text-[#166534] transition-colors">Por que RaizVital</a>
+                    <a href="#depoimentos" class="hover:text-[#166534] transition-colors">Produtores</a>
+                    <a href="#contato" class="hover:text-[#166534] transition-colors">Contato</a>
+                </div>
+
+                <!-- Carrinho -->
+                <div class="flex items-center gap-x-4">
+                    <div onclick="showCart()" 
+                         class="flex items-center gap-x-3 px-5 py-2.5 rounded-2xl bg-white border border-[#d4c3a8] hover:border-[#166534] cursor-pointer transition-all">
+                        <div class="relative">
+                            <i class="fa-solid fa-shopping-bag text-xl text-[#166534]"></i>
+                            <div id="cart-count" 
+                                 class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1.5 flex items-center justify-center text-[10px] font-bold bg-[#166534] text-white rounded-full">0</div>
+                        </div>
+                        <span class="font-medium text-sm hidden sm:inline">Carrinho</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="relative h-[92vh] flex items-center bg-cover bg-center" 
+            style="background-image: linear-gradient(rgba(22, 101, 52, 0.45), rgba(22, 101, 52, 0.35)), url('https://picsum.photos/id/1005/2000/1200')">
+        <div class="max-w-screen-2xl mx-auto px-8 relative z-10">
+            <div class="max-w-2xl">
+                <div class="inline-flex items-center gap-x-2 px-4 py-1.5 rounded-full bg-white/90 text-[#166534] text-sm font-semibold mb-6">
+                    <i class="fa-solid fa-award"></i>
+                    <span>ESCOLHIDA POR MAIS DE 8.400 PRODUTORES</span>
+                </div>
+                
+                <h1 class="font-display text-7xl md:text-8xl leading-none tracking-tighter text-white font-bold mb-6">
+                    Qualidade que<br>nasce da terra.
+                </h1>
+                <p class="text-2xl text-white/90 max-w-md mb-10">
+                    Sementes certificadas, ferramentas profissionais e conhecimento que realmente fazem diferença na sua produção.
+                </p>
+                
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' })" 
+                            class="px-10 py-4 bg-white text-[#166534] font-semibold rounded-3xl text-lg flex items-center gap-x-3 hover:bg-[#f1e9d9] transition-all active:scale-[0.985]">
+                        Ver Catálogo Completo
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    
+                    <button onclick="document.getElementById('por-que').scrollIntoView({ behavior: 'smooth' })" 
+                            class="px-8 py-4 border-2 border-white text-white font-semibold rounded-3xl text-lg hover:bg-white/10 transition-all">
+                        Conheça nossa história
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- TRUST BAR -->
+    <div class="bg-white border-b border-[#d4c3a8]">
+        <div class="max-w-screen-2xl mx-auto px-8 py-5 grid grid-cols-2 md:grid-cols-4 gap-y-4 text-center">
+            <div>
+                <div class="font-display text-4xl font-bold text-[#166534]">8.472</div>
+                <div class="text-sm text-[#5c4633]">Produtores atendidos</div>
+            </div>
+            <div>
+                <div class="font-display text-4xl font-bold text-[#166534]">94</div>
+                <div class="text-sm text-[#5c4633]">Municípios no Brasil</div>
+            </div>
+            <div>
+                <div class="font-display text-4xl font-bold text-[#166534]">4.98</div>
+                <div class="text-sm text-[#5c4633]">Avaliação média</div>
+            </div>
+            <div>
+                <div class="font-display text-4xl font-bold text-[#166534]">12</div>
+                <div class="text-sm text-[#5c4633]">Anos de excelência</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CATÁLOGO -->
+    <section id="catalogo" class="max-w-screen-2xl mx-auto px-8 py-16">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-y-4">
+            <div>
+                <span class="uppercase tracking-[3px] text-xs font-semibold text-[#166534]">CATÁLOGO 2026</span>
+                <h2 class="font-display text-6xl tracking-tighter text-[#166534]">Nossos Produtos</h2>
+            </div>
+            
+            <!-- Search -->
+            <div class="relative w-full md:w-80">
+                <input id="search-input" type="text" placeholder="Buscar sementes, ferramentas ou livros..." 
+                       onkeyup="filterProducts()"
+                       class="w-full bg-white border border-[#d4c3a8] focus:border-[#166534] pl-11 py-3.5 rounded-2xl text-sm outline-none">
+                <i class="fa-solid fa-search absolute left-4 top-4 text-[#8d6e63]"></i>
+            </div>
+        </div>
+
+        <!-- ABAS / FILTROS -->
+        <div class="flex flex-wrap gap-2 mb-8" id="filter-tabs">
+            <button onclick="filterByCategory('all')" class="filter-tab active px-6 py-2.5 text-sm font-semibold rounded-2xl bg-[#166534] text-white">Todos</button>
+            <button onclick="filterByCategory('Sementes')" class="filter-tab px-6 py-2.5 text-sm font-semibold rounded-2xl bg-white border border-[#d4c3a8] hover:bg-[#f1e9d9]">Sementes</button>
+            <button onclick="filterByCategory('Ferramentas')" class="filter-tab px-6 py-2.5 text-sm font-semibold rounded-2xl bg-white border border-[#d4c3a8] hover:bg-[#f1e9d9]">Ferramentas</button>
+            <button onclick="filterByCategory('Livros')" class="filter-tab px-6 py-2.5 text-sm font-semibold rounded-2xl bg-white border border-[#d4c3a8] hover:bg-[#f1e9d9]">Livros &amp; Guias</button>
+            <button onclick="filterByCategory('Insumos')" class="filter-tab px-6 py-2.5 text-sm font-semibold rounded-2xl bg-white border border-[#d4c3a8] hover:bg-[#f1e9d9]">Insumos</button>
+        </div>
+
+        <!-- GRID DE PRODUTOS -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-7">
+            <!-- Produtos inseridos via JavaScript -->
+        </div>
+    </section>
+
+    <!-- POR QUE ESCOLHER RAIZVITAL -->
+    <section id="por-que" class="bg-white border-y border-[#d4c3a8]">
+        <div class="max-w-screen-2xl mx-auto px-8 py-16">
+            <div class="text-center mb-12">
+                <h2 class="font-display text-5xl tracking-tighter text-[#166534]">Por que milhares de produtores escolhem a RaizVital</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-[#f8f5f0] border border-[#d4c3a8] rounded-3xl p-8">
+                    <i class="fa-solid fa-check-double text-4xl text-[#166534] mb-6"></i>
+                    <h3 class="font-semibold text-2xl mb-3">Origem Rastreável</h3>
+                    <p class="text-[#5c4633]">Todas as sementes possuem certificação de origem e rastreabilidade completa do lote até a sua fazenda.</p>
+                </div>
+                <div class="bg-[#f8f5f0] border border-[#d4c3a8] rounded-3xl p-8">
+                    <i class="fa-solid fa-tools text-4xl text-[#166534] mb-6"></i>
+                    <h3 class="font-semibold text-2xl mb-3">Ferramentas com Garantia Vitalícia</h3>
+                    <p class="text-[#5c4633]">Nossas ferramentas são forjadas em aço de alta qualidade e possuem 5 anos de garantia contra defeitos de fabricação.</p>
+                </div>
+                <div class="bg-[#f8f5f0] border border-[#d4c3a8] rounded-3xl p-8">
+                    <i class="fa-solid fa-book text-4xl text-[#166534] mb-6"></i>
+                    <h3 class="font-semibold text-2xl mb-3">Conhecimento que Gera Resultado</h3>
+                    <p class="text-[#5c4633]">Nossos livros e guias são escritos por engenheiros agrônomos com mais de 20 anos de campo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section id="depoimentos" class="max-w-screen-2xl mx-auto px-8 py-16">
+        <h2 class="font-display text-5xl tracking-tighter text-center mb-12 text-[#166534]">O que nossos produtores dizem</h2>
+        
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="bg-white border border-[#d4c3a8] rounded-3xl p-8">
+                <div class="flex gap-x-1 text-[#f59e0b] mb-4">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p class="italic">"A soja BRS 1074 que comprei na RaizVital rendeu 12% a mais que a variedade anterior. Atendimento impecável e entrega rapidíssima."</p>
+                <div class="mt-6 font-semibold">— João Mendes, produtor de soja em MT</div>
+            </div>
+            <div class="bg-white border border-[#d4c3a8] rounded-3xl p-8">
+                <div class="flex gap-x-1 text-[#f59e0b] mb-4">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                </div>
+                <p class="italic">"O pulverizador costal que comprei é simplesmente o melhor que já usei. Leve, potente e a assistência técnica é excelente."</p>
+                <div class="mt-6 font-semibold">— Maria Aparecida, produtora em PR</div>
+            </div>
+            <div class="bg-white border border-[#d4c3a8] rounded-3xl p-8">
+                <div class="flex gap-x-1 text-[#f59e0b] mb-4">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p class="italic">"O livro 'Agricultura de Precisão' mudou completamente a forma como eu gerencio minha fazenda. Recomendo para todos os produtores sérios."</p>
+                <div class="mt-6 font-semibold">— Carlos Eduardo, produtor de grãos em GO</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato" class="bg-[#166534] text-white">
+        <div class="max-w-screen-2xl mx-auto px-8 py-16">
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h2 class="font-display text-5xl tracking-tighter mb-4">Vamos conversar sobre sua próxima safra?</h2>
+                    <p class="text-white/80 text-lg">Nossa equipe de engenheiros agrônomos está pronta para te atender.</p>
+                    
+                    <div class="mt-8 space-y-4 text-sm">
+                        <div class="flex items-center gap-x-4">
+                            <i class="fa-solid fa-phone w-5"></i>
+                            <span>(11) 4002-8922</span>
+                        </div>
+                        <div class="flex items-center gap-x-4">
+                            <i class="fa-solid fa-envelope w-5"></i>
+                            <span>contato@raizvital.com.br</span>
+                        </div>
+                        <div class="flex items-center gap-x-4">
+                            <i class="fa-solid fa-map-marker-alt w-5"></i>
+                            <span>Rua das Sementes, 1248 — Ribeirão Preto, SP</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-8">
+                    <form onsubmit="submitContact(event)">
+                        <div class="grid grid-cols-1 gap-4">
+                            <input type="text" placeholder="Seu nome completo" class="bg-white/90 text-[#3f2a1e] placeholder:text-[#8d6e63] border-0 rounded-2xl px-5 py-3.5">
+                            <input type="text" placeholder="Telefone / WhatsApp" class="bg-white/90 text-[#3f2a1e] placeholder:text-[#8d6e63] border-0 rounded-2xl px-5 py-3.5">
+                            <textarea placeholder="Como podemos ajudar na sua produção?" rows="4" class="bg-white/90 text-[#3f2a1e] placeholder:text-[#8d6e63] border-0 rounded-3xl px-5 py-3.5"></textarea>
+                            <button type="submit" class="w-full py-4 bg-white text-[#166534] font-bold rounded-3xl text-lg hover:bg-[#f1e9d9]">
+                                Enviar Mensagem
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-[#3f2a1e] text-white/70 py-8 text-sm">
+        <div class="max-w-screen-2xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-y-3">
+            <div>© 2026 RaizVital. Todos os direitos reservados.</div>
+            <div class="flex gap-x-6">
+                <a href="#" class="hover:text-white">Termos</a>
+                <a href="#" class="hover:text-white">Privacidade</a>
+                <a href="#" class="hover:text-white">Rastreabilidade</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL DE PRODUTO -->
+    <div id="product-modal" onclick="if (event.target.id === 'product-modal') hideProductModal()" 
+         class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-[60] flex items-center justify-center p-4">
+        <div onclick="event.stopImmediatePropagation()" class="modal bg-white rounded-3xl max-w-4xl w-full max-h-[92dvh] overflow-hidden flex flex-col border border-[#d4c3a8]">
+            
+            <div class="flex justify-between items-center px-8 py-5 border-b border-[#d4c3a8]">
+                <div id="modal-category-badge" class="px-4 py-1 text-xs font-bold tracking-wider bg-[#166534] text-white rounded-full"></div>
+                <button onclick="hideProductModal()" class="text-3xl leading-none text-[#8d6e63]">×</button>
+            </div>
+            
+            <div class="flex-1 overflow-auto p-8">
+                <div class="grid md:grid-cols-5 gap-8">
+                    <div class="md:col-span-3">
+                        <img id="modal-image" class="w-full aspect-video object-cover rounded-2xl shadow-xl" alt="">
+                    </div>
+                    <div class="md:col-span-2">
+                        <h3 id="modal-title" class="font-display text-4xl tracking-tighter text-[#166534]"></h3>
+                        <div id="modal-price" class="font-display text-4xl font-bold text-[#166534] mt-2"></div>
+                        
+                        <div class="mt-6">
+                            <h4 class="font-semibold mb-2">O que este produto oferece:</h4>
+                            <p id="modal-description" class="text-[#5c4633] leading-relaxed"></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Variações -->
+                <div class="mt-10" id="variations-section">
+                    <h4 class="font-semibold mb-4 text-lg">Escolha a variação ideal para você</h4>
+                    <div id="variations-container" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- Variações dinâmicas via JS -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="px-8 py-6 border-t border-[#d4c3a8] flex gap-4 bg-[#f8f5f0]">
+                <button onclick="addSelectedVariationToCart()" 
+                        class="flex-1 py-4 bg-[#166534] hover:bg-[#14532d] text-white font-bold rounded-3xl text-lg transition-all">
+                    Adicionar ao Carrinho
+                </button>
+                <button onclick="hideProductModal()" class="px-10 py-4 rounded-3xl border border-[#d4c3a8] font-medium">
+                    Fechar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARRINHO -->
+    <div id="cart-modal" onclick="if (event.target.id === 'cart-modal') hideCart()" 
+         class="hidden fixed inset-0 bg-black/60 z-[70] flex justify-end">
+        <div onclick="event.stopImmediatePropagation()" class="w-full max-w-md bg-white h-full flex flex-col border-l border-[#d4c3a8]">
+            <div class="px-6 py-5 border-b border-[#d4c3a8] flex justify-between items-center">
+                <div class="font-display text-3xl font-bold text-[#166534]">Seu Carrinho</div>
+                <button onclick="hideCart()" class="text-3xl">×</button>
+            </div>
+            
+            <div id="cart-items" class="flex-1 overflow-auto p-6 space-y-5"></div>
+            
+            <div class="p-6 border-t border-[#d4c3a8] bg-[#f8f5f0]">
+                <div class="flex justify-between items-baseline mb-6 px-1">
+                    <div class="text-lg font-medium">Total</div>
+                    <div id="cart-total" class="font-display text-4xl font-bold text-[#166534]"></div>
+                </div>
+                
+                <button onclick="checkout()" class="w-full py-4 bg-[#166534] text-white font-bold rounded-3xl text-lg">
+                    Finalizar Compra
+                </button>
+                <button onclick="hideCart()" class="w-full mt-3 py-3 text-sm font-medium text-[#5c4633]">
+                    Continuar Comprando
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tailwind config
+        function initTailwind() {
+            // already using CDN
+        }
+
+        // Produtos reais e profissionais
+        let products = [
+            {
+                id: 1,
+                name: "Semente de Soja BRS 1074 IPRO",
+                category: "Sementes",
+                shortDesc: "Variedade de alto rendimento e resistência",
+                fullDesc: "Semente de soja de alta performance, desenvolvida para solos do Cerrado brasileiro. Apresenta excelente resistência à ferrugem asiática e alto potencial produtivo. Ideal para quem busca produtividade acima de 70 sacos/ha.",
+                price: 289.00,
+                image: "https://picsum.photos/id/1005/800/450",
+                badge: "Mais Vendida",
+                variations: [
+                    { id: "v1", name: "Saco 20kg", price: 289.00, desc: "Ideal para áreas menores ou teste" },
+                    { id: "v2", name: "Saco 40kg", price: 549.00, desc: "Melhor custo-benefício" },
+                    { id: "v3", name: "Saco 60kg", price: 799.00, desc: "Recomendado para grandes áreas" }
+                ]
+            },
+            {
+                id: 2,
+                name: "Semente de Milho Híbrido 2B610 PW",
+                category: "Sementes",
+                shortDesc: "Híbrido de alta produtividade e estabilidade",
+                fullDesc: "Milho híbrido de ciclo precoce com excelente sanidade foliar e grãos de alta qualidade. Recomendado para plantio em segunda safra e áreas de alta tecnologia.",
+                price: 175.00,
+                image: "https://picsum.photos/id/1016/800/450",
+                badge: "Best Seller",
+                variations: [
+                    { id: "v1", name: "Saco 20kg", price: 175.00 },
+                    { id: "v2", name: "Saco 40kg", price: 329.00 }
+                ]
+            },
+            {
+                id: 3,
+                name: "Semente de Feijão Carioca IAC Imperador",
+                category: "Sementes",
+                shortDesc: "Alta produtividade e resistência a doenças",
+                fullDesc: "Cultivar de feijão carioca com grãos de excelente qualidade comercial, ciclo médio e alta resistência à antracnose e crestamento bacteriano.",
+                price: 142.00,
+                image: "https://picsum.photos/id/201/800/450",
+                variations: [
+                    { id: "v1", name: "Saco 25kg", price: 142.00 },
+                    { id: "v2", name: "Saco 50kg", price: 269.00 }
+                ]
+            },
+            {
+                id: 4,
+                name: "Pulverizador Costal Motorizado 20L",
+                category: "Ferramentas",
+                shortDesc: "Aplicação profissional com conforto",
+                fullDesc: "Pulverizador costal com motor 2 tempos de alta performance. Permite aplicação uniforme de defensivos e fertilizantes líquidos com muito menos esforço físico. Tanque de 20 litros com agitação constante.",
+                price: 449.00,
+                image: "https://picsum.photos/id/160/800/450",
+                variations: [
+                    { id: "v1", name: "Modelo Standard 20L", price: 449.00 },
+                    { id: "v2", name: "Modelo Premium 25L", price: 589.00, desc: "Maior autonomia + bicos extras" }
+                ]
+            },
+            {
+                id: 5,
+                name: "Enxada Profissional de Aço Forjado",
+                category: "Ferramentas",
+                shortDesc: "Durabilidade extrema para uso diário",
+                fullDesc: "Enxada forjada em aço carbono de alta resistência com cabo de madeira nobre. Ideal para preparo de solo, capina e manutenção de canteiros. Garantia de 5 anos contra defeitos.",
+                price: 89.90,
+                image: "https://picsum.photos/id/251/800/450",
+                variations: [
+                    { id: "v1", name: "Cabo 1,40m", price: 89.90 },
+                    { id: "v2", name: "Cabo 1,60m Reforçado", price: 119.00 }
+                ]
+            },
+            {
+                id: 6,
+                name: "Tesoura de Poda Bypass Profissional",
+                category: "Ferramentas",
+                shortDesc: "Corte limpo e preciso em galhos",
+                fullDesc: "Tesoura de poda com lâminas de aço japonês temperado. Proporciona cortes limpos sem esmagar os tecidos vegetais, reduzindo risco de doenças. Ideal para frutíferas e ornamentais.",
+                price: 129.00,
+                image: "https://picsum.photos/id/133/800/450",
+                variations: [
+                    { id: "v1", name: "Modelo Standard", price: 129.00 },
+                    { id: "v2", name: "Modelo Profissional com Trava", price: 169.00 }
+                ]
+            },
+            {
+                id: 7,
+                name: "Manual de Agricultura de Precisão",
+                category: "Livros",
+                shortDesc: "Do conceito à prática no campo",
+                fullDesc: "Livro completo escrito por engenheiros agrônomos com mais de 20 anos de experiência. Ensina como implementar agricultura de precisão, uso de drones, sensores e análise de dados na sua propriedade.",
+                price: 89.00,
+                image: "https://picsum.photos/id/180/800/450",
+                variations: [
+                    { id: "v1", name: "Edição Física", price: 89.00 },
+                    { id: "v2", name: "Edição Digital + Vídeos", price: 119.00 }
+                ]
+            },
+            {
+                id: 8,
+                name: "Fertilizante NPK 15-15-15 Granulado",
+                category: "Insumos",
+                shortDesc: "Nutrição equilibrada para todas as culturas",
+                fullDesc: "Fertilizante mineral granulado de alta solubilidade com fórmula equilibrada 15-15-15. Recomendado para adubação de base em grãos, hortaliças e pastagens. Entrega nutrientes de forma gradual e eficiente.",
+                price: 145.00,
+                image: "https://picsum.photos/id/29/800/450",
+                variations: [
+                    { id: "v1", name: "Saco 50kg", price: 145.00 },
+                    { id: "v2", name: "Saco 25kg", price: 79.00 }
+                ]
+            }
+        ]
+
+        let cart = []
+        let currentProduct = null
+        let selectedVariation = null
+        let currentFilter = 'all'
+
+        function renderProducts(filteredProducts = null) {
+            const container = document.getElementById('products-grid')
+            container.innerHTML = ''
+            
+            const toShow = filteredProducts || products
+            
+            toShow.forEach(product => {
+                const card = document.createElement('div')
+                card.className = `product-card bg-white border border-[#d4c3a8] rounded-3xl overflow-hidden flex flex-col h-full`
+                
+                let badgeHTML = ''
+                if (product.badge) {
+                    badgeHTML = `<div class="absolute top-4 right-4 px-3 py-1 text-xs font-bold bg-[#166534] text-white rounded-full">${product.badge}</div>`
+                }
+                
+                card.innerHTML = `
+                    <div class="relative">
+                        <img src="${product.image}" class="w-full h-52 object-cover" alt="${product.name}">
+                        ${badgeHTML}
+                    </div>
+                    
+                    <div class="p-6 flex flex-col flex-1">
+                        <div class="flex-1">
+                            <div class="text-xs font-semibold tracking-wider text-[#8d6e63] mb-1">${product.category}</div>
+                            <h3 class="font-semibold text-xl leading-tight mb-2">${product.name}</h3>
+                            <p class="text-sm text-[#5c4633] line-clamp-2">${product.shortDesc}</p>
+                        </div>
+                        
+                        <div class="mt-auto pt-5 flex items-end justify-between">
+                            <div>
+                                <span class="text-xs text-[#8d6e63]">A PARTIR DE</span>
+                                <div class="font-display text-3xl font-bold text-[#166534]">R$ ${product.price.toFixed(2).replace('.', ',')}</div>
+                            </div>
+                            
+                            <button onclick="showProductModal(${product.id}, event)" 
+                                    class="px-6 py-2.5 bg-[#166534] hover:bg-[#14532d] text-white text-sm font-semibold rounded-2xl active:scale-[0.985]">
+                                Ver Detalhes
+                            </button>
+                        </div>
+                    </div>
+                `
+                container.appendChild(card)
+            })
+        }
+
+        function filterProducts() {
+            const search = document.getElementById('search-input').value.toLowerCase()
+            let filtered = products
+            
+            if (currentFilter !== 'all') {
+                filtered = filtered.filter(p => p.category === currentFilter)
+            }
+            
+            if (search) {
+                filtered = filtered.filter(p => 
+                    p.name.toLowerCase().includes(search) || 
+                    p.shortDesc.toLowerCase().includes(search) ||
+                    p.category.toLowerCase().includes(search)
+                )
+            }
+            
+            renderProducts(filtered)
+        }
+
+        function filterByCategory(category) {
+            currentFilter = category
+            
+            document.querySelectorAll('#filter-tabs button').forEach(btn => {
+                btn.classList.remove('active', 'bg-[#166534]', 'text-white')
+                btn.classList.add('bg-white', 'border', 'border-[#d4c3a8]')
+                
+                if ((category === 'all' && btn.textContent === 'Todos') || btn.textContent === category) {
+                    btn.classList.add('active', 'bg-[#166534]', 'text-white')
+                    btn.classList.remove('bg-white', 'border', 'border-[#d4c3a8]')
+                }
+            })
+            
+            filterProducts()
+        }
+
+        function showProductModal(productId, e) {
+            if (e) e.stopImmediatePropagation()
+            
+            currentProduct = products.find(p => p.id === productId)
+            if (!currentProduct) return
+            
+            document.getElementById('modal-image').src = currentProduct.image
+            document.getElementById('modal-title').textContent = currentProduct.name
+            document.getElementById('modal-description').textContent = currentProduct.fullDesc
+            document.getElementById('modal-price').innerHTML = `R$ ${currentProduct.price.toFixed(2).replace('.', ',')}`
+            document.getElementById('modal-category-badge').innerHTML = currentProduct.category
+            
+            // Variações
+            const varContainer = document.getElementById('variations-container')
+            varContainer.innerHTML = ''
+            
+            currentProduct.variations.forEach((variation, index) => {
+                const varEl = document.createElement('div')
+                varEl.className = `border border-[#d4c3a8] hover:border-[#166534] rounded-2xl p-5 cursor-pointer transition-all ${index === 0 ? 'border-[#166534] bg-[#f8f5f0]' : ''}`
+                varEl.onclick = () => selectVariation(varEl, variation)
+                
+                varEl.innerHTML = `
+                    <div class="font-semibold">${variation.name}</div>
+                    <div class="font-display text-2xl font-bold text-[#166534] mt-1">R$ ${variation.price.toFixed(2).replace('.', ',')}</div>
+                    ${variation.desc ? `<div class="text-xs text-[#5c4633] mt-2">${variation.desc}</div>` : ''}
+                `
+                
+                if (index === 0) {
+                    selectedVariation = variation
+                }
+                
+                varContainer.appendChild(varEl)
+            })
+            
+            document.getElementById('product-modal').classList.remove('hidden')
+            document.getElementById('product-modal').classList.add('flex')
+        }
+
+        function selectVariation(element, variation) {
+            // Deselect all
+            document.querySelectorAll('#variations-container > div').forEach(el => {
+                el.classList.remove('border-[#166534]', 'bg-[#f8f5f0]')
+                el.classList.add('border-[#d4c3a8]')
+            })
+            
+            element.classList.add('border-[#166534]', 'bg-[#f8f5f0]')
+            element.classList.remove('border-[#d4c3a8]')
+            
+            selectedVariation = variation
+        }
+
+        function addSelectedVariationToCart() {
+            if (!currentProduct || !selectedVariation) return
+            
+            addToCart(currentProduct, selectedVariation)
+            hideProductModal()
+        }
+
+        function addToCart(product, variation) {
+            const existing = cart.findIndex(item => 
+                item.productId === product.id && item.variationId === variation.id
+            )
+            
+            if (existing !== -1) {
+                cart[existing].qty++
+            } else {
+                cart.push({
+                    id: Date.now(),
+                    productId: product.id,
+                    name: product.name,
+                    variationName: variation.name,
+                    price: variation.price,
+                    qty: 1
+                })
+            }
+            
+            updateCartCount()
+            showToast(`${product.name} (${variation.name}) adicionado ao carrinho`)
+        }
+
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + item.qty, 0)
+            document.getElementById('cart-count').textContent = count
+        }
+
+        function showCart() {
+            renderCart()
+            const modal = document.getElementById('cart-modal')
+            modal.classList.remove('hidden')
+            modal.classList.add('flex')
+        }
+
+        function hideCart() {
+            document.getElementById('cart-modal').classList.remove('flex')
+            document.getElementById('cart-modal').classList.add('hidden')
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items')
+            container.innerHTML = ''
+            
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12">
+                        <i class="fa-solid fa-shopping-bag text-6xl text-[#d4c3a8]"></i>
+                        <p class="mt-4 text-[#5c4633]">Seu carrinho está vazio</p>
+                    </div>
+                `
+                document.getElementById('cart-total').innerHTML = 'R$ 0,00'
+                return
+            }
+            
+            let total = 0
+            
+            cart.forEach((item, index) => {
+                total += item.price * item.qty
+                
+                const el = document.createElement('div')
+                el.className = `flex gap-4 border border-[#d4c3a8] p-4 rounded-2xl`
+                el.innerHTML = `
+                    <div class="flex-1">
+                        <div class="font-semibold text-sm">${item.name}</div>
+                        <div class="text-xs text-[#8d6e63]">${item.variationName}</div>
+                        
+                        <div class="flex items-center justify-between mt-3">
+                            <div class="flex items-center border border-[#d4c3a8] rounded-xl">
+                                <button onclick="changeQty(${index}, -1)" class="px-3 py-1 text-lg">-</button>
+                                <div class="px-3 font-mono">${item.qty}</div>
+                                <button onclick="changeQty(${index}, 1)" class="px-3 py-1 text-lg">+</button>
+                            </div>
+                            <div class="font-display font-bold">R$ ${(item.price * item.qty).toFixed(2).replace('.', ',')}</div>
+                        </div>
+                    </div>
+                    <button onclick="removeFromCart(${index})" class="text-red-500 self-start">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>
+                `
+                container.appendChild(el)
+            })
+            
+            document.getElementById('cart-total').innerHTML = `R$ ${total.toFixed(2).replace('.', ',')}`
+        }
+
+        function changeQty(index, delta) {
+            cart[index].qty += delta
+            if (cart[index].qty < 1) cart[index].qty = 1
+            renderCart()
+            updateCartCount()
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1)
+            renderCart()
+            updateCartCount()
+        }
+
+        function checkout() {
+            if (cart.length === 0) return
+            
+            hideCart()
+            
+            setTimeout(() => {
+                alert("✅ Compra finalizada com sucesso!\n\nObrigado por confiar na RaizVital.\n\nEm até 2 dias úteis você receberá os produtos na sua propriedade.")
+                cart = []
+                updateCartCount()
+            }, 300)
+        }
+
+        function hideProductModal() {
+            const modal = document.getElementById('product-modal')
+            modal.classList.remove('flex')
+            modal.classList.add('hidden')
+            selectedVariation = null
+        }
+
+        function showToast(message) {
+            const toast = document.createElement('div')
+            toast.className = `fixed bottom-6 right-6 bg-[#166534] text-white px-6 py-3.5 rounded-2xl flex items-center gap-x-3 shadow-xl z-[90]`
+            toast.innerHTML = `
+                <i class="fa-solid fa-check-circle"></i>
+                <span>${message}</span>
+            `
+            document.body.appendChild(toast)
+            
+            setTimeout(() => {
+                toast.style.transition = 'all 0.3s'
+                toast.style.opacity = '0'
+                setTimeout(() => toast.remove(), 200)
+            }, 2300)
+        }
+
+        function submitContact(e) {
+            e.preventDefault()
+            const btn = e.target.querySelector('button')
+            btn.innerHTML = 'Enviando...'
+            
+            setTimeout(() => {
+                btn.innerHTML = 'Mensagem enviada!'
+                setTimeout(() => {
+                    e.target.reset()
+                    btn.innerHTML = 'Enviar Mensagem'
+                    showToast('Recebemos sua mensagem! Nossa equipe entrará em contato em breve.')
+                }, 1500)
+            }, 1200)
+        }
+
+        function initializeSite() {
+            initTailwind()
+            renderProducts()
+            updateCartCount()
+            
+            // Ativar primeira aba
+            const firstTab = document.querySelector('#filter-tabs button')
+            if (firstTab) firstTab.classList.add('active', 'bg-[#166534]', 'text-white')
+            
+            console.log('%c[RaizVital] Site profissional carregado com sucesso!', 'color:#166534')
+        }
+
+        window.onload = initializeSite
+    </script>
+</body>
+</html>
